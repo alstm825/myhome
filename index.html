@@ -49,7 +49,7 @@
             padding: 2rem 1.5rem;
         }
 
-        /* --- 헤더 & 테마 토글 --- */
+        /* --- 헤더 & 내비게이션 --- */
         header {
             display: flex;
             justify-content: space-between;
@@ -59,10 +59,41 @@
             margin-bottom: 3rem;
         }
 
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
         .logo {
             font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            color: var(--sub-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-color);
+        }
+
+        /* racoon 하이라이트 링크 스타일 */
+        .highlight-link {
+            font-weight: 600;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 2px;
         }
 
         .theme-toggle {
@@ -109,12 +140,28 @@
             border: 1px solid var(--border-color);
             padding: 1.5rem;
             border-radius: 6px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        div.item-card {
+            cursor: default;
+        }
+
+        a.item-card {
+            display: block;
+            cursor: pointer;
         }
 
         .item-card:hover {
             transform: translateY(-2px);
             border-color: var(--text-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] .item-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .item-header {
@@ -132,6 +179,13 @@
         .item-date {
             font-size: 0.85rem;
             color: var(--sub-text);
+        }
+
+        /* 이동하기 화살표 스타일 */
+        .item-link-arrow {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.9rem;
         }
 
         .item-desc {
@@ -164,6 +218,36 @@
             font-size: 0.85rem;
             color: var(--sub-text);
         }
+
+        /* --- 모바일 레이아웃 반응형 대응 --- */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.2rem;
+                padding-bottom: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .header-left {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                order: 3;
+                gap: 1rem;
+                margin-top: 0.25rem;
+            }
+
+            .theme-toggle {
+                align-self: flex-end;
+                margin-top: -2.8rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -171,7 +255,14 @@
     <div class="container">
         <!-- 헤더 영역 -->
         <header>
-            <div class="logo">MINS</div>
+            <div class="header-left">
+                <div class="logo">MINS</div>
+                <nav class="nav-links">
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#blog" class="nav-link">Blog</a>
+                    <a href="racoon/index.html" class="nav-link highlight-link">Racoon 🦝</a>
+                </nav>
+            </div>
             <button class="theme-toggle" id="themeBtn">Dark Mode</button>
         </header>
 
@@ -186,7 +277,7 @@
             <h2>Current Projects & Portfolio</h2>
             <div class="list-container">
                 
-                <!-- 프로젝트 1 -->
+                <!-- 프로젝트 1 (헬스케어) -->
                 <div class="item-card">
                     <div class="item-header">
                         <div class="item-title">프리미엄 헬스케어 브랜드 브랜딩 & 이커머스 구축</div>
@@ -199,6 +290,20 @@
                         <span class="tag">Marketing</span>
                     </div>
                 </div>
+
+                <!-- 프로젝트 2 (Racoon - 신규 추가 및 연결) -->
+                <a href="racoon/index.html" class="item-card">
+                    <div class="item-header">
+                        <div class="item-title">Racoon Web Project 🦝</div>
+                        <div class="item-date item-link-arrow">바로가기 &rarr;</div>
+                    </div>
+                    <div class="item-desc">포트폴리오에 새롭게 연결된 Racoon 인터랙티브 데모 페이지입니다. 본질적인 가치와 흥미로운 웹 기술 실험을 담은 서브 웹 공간을 탐색해 보세요.</div>
+                    <div class="tags">
+                        <span class="tag">Web App</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Interactive</span>
+                    </div>
+                </a>
 
             </div>
         </section>
